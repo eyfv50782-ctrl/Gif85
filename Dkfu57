@@ -1,0 +1,13 @@
+-- 🔍 ตัวอย่างการตรวจเช็กไอเทมในตัวละครและกระเป๋าของผู้เล่น
+local function hasItem(player, itemName)
+	local character = player.Character
+	local backpack = player:FindFirstChild("Backpack")
+
+	if character and character:FindFirstChild(itemName) then
+		return true
+	end
+	if backpack and backpack:FindFirstChild(itemName) then
+		return true
+	end
+	return false
+end
